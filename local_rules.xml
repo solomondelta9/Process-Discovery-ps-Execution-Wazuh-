@@ -1,0 +1,21 @@
+<group name="local,syslog,audit,">
+  <!-- 
+    Rule 101700 - Process Discovery (ps execution)
+    Detects execution of "ps", commonly used to enumerate  running processes -
+    identifying services, monitoring tools, or other active sessions on the host.
+
+    DEPENDENCY: Requires execv auditing:
+      -a always,exit -F arch=b64 -S execv -k exec_activity
+    and Wazuh configured to read /var/log/audit/audit.log.
+  -->
+  <rule id="101700" level="7">
+    <if_sid>80700</if_sid>
+    <field name="audit.key">exec_activity</field>
+    <field name="audit.command">ps</field>
+    <description>Possible reconnaissance: process listing (ps) executed</description>
+    <mitre>
+      <id>T1057</id>
+    </mitre>
+    <group>discovery,pci_dss_10.2.7,</group>
+  </rule>
+</group>
